@@ -20,6 +20,7 @@ spec:
       labels:
         app: gitea
     spec:
+      automountServiceAccountToken: false
       containers:
         - name: gitea
           image: docker.gitea.com/gitea:29.0.0
