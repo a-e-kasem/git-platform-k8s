@@ -7,6 +7,9 @@ metadata:
     app: gitea
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
+    rollingUpdate: null
   selector:
     matchLabels:
       app: gitea
@@ -37,6 +40,23 @@ spec:
           volumeMounts:
             - name: gitea-pvc
               mountPath: /data
+          startupProbe:
+            httpGet:
+              port: 3000
+            failureThreshold: 30
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /api/healthz
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: 3000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+
       volumes:
         - name: gitea-pvc
           persistentVolumeClaim:

@@ -25,6 +25,42 @@ spec:
           volumeMounts:
             - name: postgres-data
               mountPath: /var/lib/postgresql/data
+          startupProbe:
+            exec:
+              command:
+                - pg_isready
+                - "-h"
+                - "127.0.0.1"
+                - "-p"
+                - "5432"
+                - "-U"
+                - "gitea"
+                - "-d"
+                - "gitea"
+            periodSeconds: 5
+            timeoutSeconds: 4
+            failureThreshold: 30
+          readinessProbe:
+            exec:
+              command:
+                - pg_isready
+                - "-h"
+                - "127.0.0.1"
+                - "-p"
+                - "5432"
+                - "-U"
+                - "gitea"
+                - "-d"
+                - "gitea"
+            periodSeconds: 5
+            timeoutSeconds: 4
+            failureThreshold: 3
+          livenessProbe:
+            tcpSocket:
+              port: 5432
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
   volumeClaimTemplates:
   - metadata:
       name: postgres-data
