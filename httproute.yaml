@@ -1,0 +1,19 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: gitea-route
+  namespace: git-platform
+spec:
+  parentRefs:
+    - name: git-gateway
+      sectionName: http
+  hostnames:
+    - git.local.test
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: gitea-svc
+          port: 3000
